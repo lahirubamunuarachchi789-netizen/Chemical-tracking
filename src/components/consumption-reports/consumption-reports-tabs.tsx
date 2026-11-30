@@ -1,18 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarDays, CalendarRange, Save } from 'lucide-react';
+import { CalendarDays, CalendarRange, ClipboardList, Save } from 'lucide-react';
 
 import { ConsumptionReportView } from './consumption-report-view';
 import { WeeklyReportView } from './weekly-report-view';
 import { SavingReportView } from './saving-report-view';
+import { MrnReportView } from './mrn-report-view';
 
-type ReportTab = 'daily' | 'weekly' | 'saving';
+type ReportTab = 'daily' | 'weekly' | 'saving' | 'mrn';
 
 const TABS: { key: ReportTab; label: string; icon: React.ElementType }[] = [
   { key: 'daily', label: 'Daily Report', icon: CalendarDays },
   { key: 'weekly', label: 'Weekly Report', icon: CalendarRange },
   { key: 'saving', label: 'Saving Report', icon: Save },
+  { key: 'mrn', label: 'MRN Report', icon: ClipboardList },
 ];
 
 /**
@@ -23,6 +25,8 @@ const TABS: { key: ReportTab; label: string; icon: React.ElementType }[] = [
  *   - Weekly : Poly recorded in MRNRecords against total usage, per chemical,
  *              for one ISO week of one year.
  *   - Saving : per-chemical balance (MRN minus usage) per ISO week of a year,
+ *              with weeks as rows and chemicals as columns.
+ *   - MRN    : per-chemical recorded Poly and ISO MRN per ISO week of a year,
  *              with weeks as rows and chemicals as columns.
  *
  * All views stay mounted while hidden, so switching tabs does not throw away
@@ -88,6 +92,15 @@ export function ConsumptionReportsTabs() {
         hidden={tab !== 'saving'}
       >
         <SavingReportView />
+      </div>
+
+      <div
+        role="tabpanel"
+        id="mrn-report-panel"
+        aria-labelledby="mrn-report-tab"
+        hidden={tab !== 'mrn'}
+      >
+        <MrnReportView />
       </div>
     </div>
   );
