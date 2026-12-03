@@ -25,6 +25,8 @@ export interface DailyUsage {
   formattedDate: string;
   dayOfWeek: string;
   totalUsage: number;
+  /** Total chemical loaded that day: sum of (AfterWeight - BeforeWeight). */
+  totalLoaded: number;
   recordCount: number;
   chemical?: string; // Chemical type, e.g. "BASF Midsole"
   tank?: string; // Tank label, e.g. "Poly" or "ISO"

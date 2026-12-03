@@ -6,6 +6,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Download,
+  Package,
   RefreshCw,
   X,
 } from 'lucide-react';
@@ -134,11 +135,9 @@ export function ConsumptionReportView() {
   const totalUsage = results
     ? results.reduce((sum, day) => sum + day.totalUsage, 0)
     : 0;
-  const peakDay = results && results.length > 0
-    ? results.reduce((peak, day) =>
-        day.totalUsage > peak.totalUsage ? day : peak
-      )
-    : null;
+  const totalLoaded = results
+    ? results.reduce((sum, day) => sum + day.totalLoaded, 0)
+    : 0;
 
   const hasSearched = results !== null;
 
@@ -170,10 +169,10 @@ export function ConsumptionReportView() {
             accent="border-emerald-200 bg-emerald-50 text-emerald-700"
           />
           <StatCard
-            label="Peak day"
-            value={peakDay ? peakDay.formattedDate : '—'}
-            unit={peakDay ? peakDay.totalUsage.toFixed(2) + ' kg' : undefined}
-            icon={ActivityIcon}
+            label="Total Loaded QTY"
+            value={totalLoaded.toFixed(2)}
+            unit="kg"
+            icon={Package}
             accent="border-rose-200 bg-rose-50 text-rose-700"
           />
         </section>
@@ -304,24 +303,6 @@ function StatCard({
         {unit && <span className="text-[11px] font-medium">{unit}</span>}
       </div>
     </div>
-  );
-}
-
-function ActivityIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-    </svg>
   );
 }
 

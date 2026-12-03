@@ -5,6 +5,7 @@ import {
   getSLDateParts,
   calculateRecordUsage,
   materialFromTank,
+  toFiniteNumber,
   type DailyUsage,
   type MaterialKind,
   type SLDateParts,
@@ -148,18 +149,30 @@ export async function fetchConsumptionReport(filters: {
   // Group by SL date and calculate total usage
   const byDate = new Map<
     string,
-    { totalUsage: number; count: number; parts: SLDateParts; chemical?: string; tank?: string }
+    {
+      totalUsage: number;
+      totalLoaded: number;
+      count: number;
+      parts: SLDateParts;
+      chemical?: string;
+      tank?: string;
+    }
   >();
 
   for (const record of filtered) {
     const parts = getSLDateParts(record.CreatedAt);
     const usage = calculateRecordUsage(record);
+    const loaded =
+      toFiniteNumber(record.AfterWeight) -
+      toFiniteNumber(record.BeforeWeight);
     const existing = byDate.get(parts.isoDate) ?? {
       totalUsage: 0,
+      totalLoaded: 0,
       count: 0,
       parts,
     };
     existing.totalUsage += usage;
+    existing.totalLoaded += loaded;
     existing.count += 1;
     // Capture chemical and tank from the first record that has them
     if (!existing.chemical && record.Chemical) {
@@ -177,6 +190,7 @@ export async function fetchConsumptionReport(filters: {
       formattedDate: data.parts.formattedDate,
       dayOfWeek: data.parts.dayOfWeek,
       totalUsage: Math.round(data.totalUsage * 100) / 100,
+      totalLoaded: Math.round(data.totalLoaded * 100) / 100,
       recordCount: data.count,
       chemical: data.chemical,
       tank: data.tank,

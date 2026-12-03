@@ -46,11 +46,7 @@ export async function downloadDailyReportPdf(
 
   const totalRecords = results.reduce((sum, day) => sum + day.recordCount, 0);
   const totalUsage = results.reduce((sum, day) => sum + day.totalUsage, 0);
-  const peakDay = results.length
-    ? results.reduce((peak, day) =>
-      day.totalUsage > peak.totalUsage ? day : peak
-    )
-    : null;
+  const totalLoaded = results.reduce((sum, day) => sum + day.totalLoaded, 0);
 
   // ------------------------------------------------------------ Header
   doc.setFontSize(16);
@@ -66,8 +62,7 @@ export async function downloadDailyReportPdf(
   doc.text(
     `Days with data: ${results.length}    Total records: ${totalRecords}    Total usage: ${kg(
       totalUsage
-    )} kg    Peak day: ${peakDay ? peakDay.formattedDate : '-'} (${peakDay ? kg(peakDay.totalUsage) : '-'
-    } kg)`,
+    )} kg    Total loaded QTY: ${kg(totalLoaded)} kg`,
     40,
     78
   );
